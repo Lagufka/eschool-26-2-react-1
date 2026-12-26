@@ -2,6 +2,7 @@ import Header from "./components/Header";
 import Container from "./components/Container";
 import Card from "./components/Card";
 import "./App.css";
+import BookOrder from "./components/BookOrder";
 
 function App() {
   return (
@@ -52,6 +53,8 @@ function App() {
         description={"Описание карточки 6"}
         backgroundColor={"yellow"}
       ></Card>
+
+      <BookOrder />
     </>
   );
 }
