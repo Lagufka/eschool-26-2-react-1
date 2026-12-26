@@ -1,6 +1,7 @@
 import { useState } from "react";
 import BookCard from "./BookCard";
 import DeliveryOptions from "./DeliveryOptions";
+import GiftSection from "./GiftSection";
 
 function BookOrder() {
   const initialBooks = [
@@ -12,6 +13,7 @@ function BookOrder() {
   const [books, setBooks] = useState(initialBooks);
   const [delivery, setDelivery] = useState({});
   const [isGift, setIsGift] = useState(false);
+  const [giftNote, setGiftNote] = useState("");
   const [sent, setSent] = useState(false);
 
   const patchBook = (id, patch) => {
@@ -35,6 +37,9 @@ function BookOrder() {
 
     <h3>Доставка</h3>
       <DeliveryOptions delivery={delivery} setDelivery={setDelivery}/>
+  
+    <h3>Подарок</h3>
+    <GiftSection isGift={isGift} setIsGift={setIsGift} giftNote={giftNote} setGiftNote={setGiftNote}/>
 
 
     </div>
