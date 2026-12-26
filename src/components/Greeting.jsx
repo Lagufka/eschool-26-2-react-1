@@ -1,8 +1,10 @@
 function Greeting({ name, hasChanged }) {
-  if(!hasChanged){
-    return <div>Привет, {name}!</div>
+  if (!hasChanged) {
+    return <p className="greeting">Привет, {name}!</p>;
   }
-  return <div>Привет, у тебя поменялось имя, теперь ты {name}!</div>;
+  return (
+    <p className="greeting">Привет, у тебя поменялось имя, теперь ты {name}!</p>
+  );
 }
 
 export default Greeting;

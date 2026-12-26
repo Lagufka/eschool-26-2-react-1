@@ -44,30 +44,52 @@ function BookOrder() {
   }
 
   return (
-    <div>
-      <button onClick={resetAll}>Сбросить</button>
-      <h3>Книги</h3>
-      {books.map((book) => (
-        <BookCard
-          key={book.id}
-          book={book}
-          onChange={(patch) => {patchBook(book.id, patch); setSent(false)}}
-          defaultState={initialBooks.find((b) => b.id === book.id)}
-        />
-      ))}
+    <section className="panel">
+      <div className="panel-header">
+        <h2>Заказ книг</h2>
+        <button className="button button--ghost button--small" onClick={resetAll}>
+          Сбросить
+        </button>
+      </div>
 
-    <h3>Доставка</h3>
-      <DeliveryOptions delivery={delivery} setDelivery={(v) => {setDelivery(v); setSent(false)}}/>
-  
-    <h3>Подарок</h3>
-    <GiftSection isGift={isGift} setIsGift={(v) => {setIsGift(v); setSent(false)}} giftNote={giftNote} setGiftNote={(v) => {setGiftNote(v); setSent(false)}}/>
+      <div className="book-list">
+        {books.map((book) => (
+          <BookCard
+            key={book.id}
+            book={book}
+            onChange={(patch) => {patchBook(book.id, patch); setSent(false)}}
+            defaultState={initialBooks.find((b) => b.id === book.id)}
+          />
+        ))}
+      </div>
 
-      <button disabled={booksCount <= 0} onClick={() => setSent(true)}>Отправить</button>
-      {sent ? (<><p>Отправлен!</p></>) : (<><p>НЕ отправлен!</p></>)}
+      <div className="order-section">
+        <h3>Доставка</h3>
+        <DeliveryOptions delivery={delivery} setDelivery={(v) => {setDelivery(v); setSent(false)}}/>
+      </div>
 
-      <OrderSummary booksCount={booksCount} total={total} />
-      <pre></pre>
-    </div>
+      <div className="order-section">
+        <h3>Подарок</h3>
+        <GiftSection isGift={isGift} setIsGift={(v) => {setIsGift(v); setSent(false)}} giftNote={giftNote} setGiftNote={(v) => {setGiftNote(v); setSent(false)}}/>
+      </div>
+
+      <div className="order-section order-checkout">
+        <div className="order-actions">
+          <button
+            className="button button--primary"
+            disabled={booksCount <= 0}
+            onClick={() => setSent(true)}
+          >
+            Оформить заказ
+          </button>
+          <p className={`status-text${sent ? " status-text--sent" : ""}`}>
+            {sent ? "Заказ отправлен" : "Заказ не отправлен"}
+          </p>
+        </div>
+
+        <OrderSummary booksCount={booksCount} total={total} />
+      </div>
+    </section>
   );
 }
 

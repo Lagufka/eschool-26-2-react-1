@@ -1,9 +1,11 @@
 function QuoteCard({ quote }) {
   return (
-    <blockquote>
-      <p>{quote.quote}</p>
-      <footer>{quote.author}</footer>
-    </blockquote>
+    <figure className="quote-card">
+      <blockquote className="quote-text">
+        <p>{quote.quote}</p>
+      </blockquote>
+      <figcaption className="quote-author">— {quote.author}</figcaption>
+    </figure>
   );
 }
 

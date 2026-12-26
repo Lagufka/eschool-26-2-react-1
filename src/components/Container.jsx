@@ -5,12 +5,12 @@ import NameChangeButton from "./NameChangeButton";
 function Container() {
   const names = ["Антон", "Маским", "Иван"];
   const [name, setName] = useState(
-    names[Math.floor(Math.random() * names.length)],
+    () => names[Math.floor(Math.random() * names.length)],
   );
   const [hasChanged, setHasChanged] = useState(false);
 
   return (
-    <div>
+    <section className="panel greeting-panel">
       <Greeting name={name} hasChanged={hasChanged} />
       <NameChangeButton
         onCLick={() => {
@@ -19,7 +19,7 @@ function Container() {
           setHasChanged(newName != name);
         }}
       />
-    </div>
+    </section>
   );
 }
 

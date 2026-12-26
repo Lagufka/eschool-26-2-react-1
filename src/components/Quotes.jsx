@@ -71,21 +71,30 @@ function Quotes() {
   const isError = status.startsWith("ошибка");
 
   return (
-    <div>
-      <h3>Цитаты</h3>
-      <CategorySelect value={category} onChange={handleCategoryChange} />
+    <section className="panel quotes-panel">
+      <h2>Цитаты</h2>
 
-      {status === "загрузка" && <p>Загрузка...</p>}
+      <div className="quotes-toolbar">
+        <CategorySelect value={category} onChange={handleCategoryChange} />
+        <button className="button" onClick={handleRandomQuote}>
+          Получить случайную цитату
+        </button>
+      </div>
+
+      {status === "загрузка" && <p className="status-message">Загрузка...</p>}
       {status === "готово" && quote && <QuoteCard quote={quote} />}
       {isError && (
-        <>
+        <div className="error-box">
           <p>{status}</p>
-          <button onClick={handleRetry}>Повторить</button>
-        </>
+          <button
+            className="button button--ghost button--small"
+            onClick={handleRetry}
+          >
+            Повторить
+          </button>
+        </div>
       )}
-
-      <button onClick={handleRandomQuote}>Получить случайную цитату</button>
-    </div>
+    </section>
   );
 }
 

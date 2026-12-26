@@ -15,18 +15,24 @@ function CardsControlled() {
   };
 
   return (
-    <div>
-      <h3>Карточки с фильтром (контролируемый инпут)</h3>
-      <input
-        ref={inputRef}
-        type="text"
-        placeholder="Поиск по карточкам"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      <button onClick={clearFilter}>Очистить</button>
+    <section className="panel">
+      <h2>Карточки с фильтром</h2>
+      <p className="panel-hint">Контролируемый инпут</p>
+      <div className="filter-bar">
+        <input
+          ref={inputRef}
+          className="input"
+          type="text"
+          placeholder="Поиск по карточкам"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <button className="button button--ghost" onClick={clearFilter}>
+          Очистить
+        </button>
+      </div>
       <CardList cards={filteredCards} />
-    </div>
+    </section>
   );
 }
 

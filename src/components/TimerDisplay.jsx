@@ -3,9 +3,9 @@ function TimerDisplay({ seconds }) {
   const remainingSeconds = String(seconds % 60).padStart(2, "0");
 
   return (
-    <div>
+    <p className="timer-display">
       {minutes}:{remainingSeconds}
-    </div>
+    </p>
   );
 }
 

@@ -10,7 +10,11 @@ function CategorySelect({ value, onChange }) {
   ];
 
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value)}>
+    <select
+      className="select"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+    >
       <option value="">Любая</option>
       {categories.map((category) => (
         <option key={category.value} value={category.value}>

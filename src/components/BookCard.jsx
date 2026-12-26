@@ -3,39 +3,42 @@ import RadioInput from "./RadioInput";
 
 function BookCard({ book, onChange, defaultState }) {
   return (
-    <div>
-      <label>
-        {book.title} - {book.author}
-      </label>
-      <i>Цена: {book.price}</i>
+    <article className="book-card">
+      <div>
+        <h3 className="book-title">{book.title}</h3>
+        <p className="book-author">{book.author}</p>
+      </div>
 
+      <p className="book-price">Цена: {book.price} руб.</p>
 
-      <div>Кол-во: {book.qty}</div>
-      <QuantityInput
-        qty={book.qty}
-        setQty={(v) => {
-          onChange({ qty: v });
-        }}
-      />
+      <div className="book-field">
+        <span className="field-label">Количество</span>
+        <QuantityInput
+          qty={book.qty}
+          setQty={(v) => {
+            onChange({ qty: v });
+          }}
+        />
+      </div>
 
-
-      <div>Тип книги: {book.type}</div>
-      <RadioInput
-        radionName={`type-${book.id}`}
-        trackedValue={book.type}
-        setTrackedValue={(v) => {
-          onChange({ type: v });
-        }}
-        choices={[
-          { name: "Бумажная", value: "paper" },
-          { name: "Электронная", value: "ebook" },
-        ]}
-      />
-
+      <div className="book-field">
+        <span className="field-label">Тип книги</span>
+        <RadioInput
+          radionName={`type-${book.id}`}
+          trackedValue={book.type}
+          setTrackedValue={(v) => {
+            onChange({ type: v });
+          }}
+          choices={[
+            { name: "Бумажная", value: "paper" },
+            { name: "Электронная", value: "ebook" },
+          ]}
+        />
+      </div>
 
       {book.type !== "ebook" && (
-        <>
-          <div>Обложка: {book.cover}</div>
+        <div className="book-field">
+          <span className="field-label">Обложка</span>
           <RadioInput
             radionName={`cover-${book.id}`}
             trackedValue={book.cover}
@@ -47,10 +50,16 @@ function BookCard({ book, onChange, defaultState }) {
               { name: "Твердая (+200 руб.)", value: "hard" },
             ]}
           />
-        </>
+        </div>
       )}
-      <button onClick={() => onChange({...defaultState})}>Сбросить книгу</button>
-    </div>
+
+      <button
+        className="button button--ghost button--small book-reset"
+        onClick={() => onChange({ ...defaultState })}
+      >
+        Сбросить книгу
+      </button>
+    </article>
   );
 }
 

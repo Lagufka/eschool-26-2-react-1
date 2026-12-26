@@ -9,7 +9,7 @@ import "./App.css";
 
 function App() {
   return (
-    <>
+    <div className="app">
       <Header />
       <Container />
       <BookOrder />
@@ -17,7 +17,7 @@ function App() {
       <CardsUncontrolled />
       <Timer />
       <Quotes />
-    </>
+    </div>
   );
 }
 

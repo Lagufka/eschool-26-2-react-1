@@ -33,8 +33,8 @@ function Timer() {
   };
 
   return (
-    <div>
-      <h3>Таймер</h3>
+    <section className="panel timer-panel">
+      <h2>Таймер</h2>
       <TimerDisplay seconds={seconds} />
       <TimerControls
         isRunning={isRunning}
@@ -42,7 +42,7 @@ function Timer() {
         onBack={moveBack}
         onForward={moveForward}
       />
-    </div>
+    </section>
   );
 }
 

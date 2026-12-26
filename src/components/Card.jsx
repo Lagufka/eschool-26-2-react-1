@@ -1,10 +1,10 @@
-function Card({ children, title, description, backgroundColor }) {
+function Card({ children, title, description, color }) {
   return (
-    <div style={{background: backgroundColor}}>
+    <article className={`card card--${color || "default"}`}>
       <h3>{title}</h3>
-      <i>{description}</i>
+      <p>{description}</p>
       {children}
-    </div>
+    </article>
   );
 }
 

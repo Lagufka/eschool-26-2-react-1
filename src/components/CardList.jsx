@@ -2,17 +2,17 @@ import Card from "./Card";
 
 function CardList({ cards }) {
   if (cards.length === 0) {
-    return <p>Ничего не найдено</p>;
+    return <p className="empty-state">Ничего не найдено</p>;
   }
 
   return (
-    <div>
+    <div className="card-grid">
       {cards.map((card) => (
         <Card
           key={card.id}
           title={card.title}
           description={card.description}
-          backgroundColor={card.backgroundColor}
+          color={card.color}
         />
       ))}
     </div>
