@@ -2,6 +2,7 @@ import { useState } from "react";
 import BookCard from "./BookCard";
 import DeliveryOptions from "./DeliveryOptions";
 import GiftSection from "./GiftSection";
+import OrderSummary from "./OrderSummary";
 
 function BookOrder() {
   const initialBooks = [
@@ -16,6 +17,16 @@ function BookOrder() {
   const [giftNote, setGiftNote] = useState("");
   const [sent, setSent] = useState(false);
 
+
+  let booksCount = books.reduce((acc, book) => acc + book.qty, 0)
+
+  let total = books.reduce((acc, book) => {
+    const base = book.qty * book.price;
+    const coverExtra = book.cover === "hard" ? 200 * book.qty : 0;
+    return acc + base + coverExtra;
+  }, 0);
+  total += delivery.giftWrap ? 100 : 0;
+
   const patchBook = (id, patch) => {
     setBooks((prev) =>
       prev.map((book) =>
@@ -24,8 +35,17 @@ function BookOrder() {
     );
   };
 
+  const resetAll = () => {
+    setBooks(initialBooks);
+    setDelivery({});
+    setIsGift(false);
+    setGiftNote("");
+    setSent(false);
+  }
+
   return (
     <div>
+      <button onClick={resetAll}>Сбросить</button>
       <h3>Книги</h3>
       {books.map((book) => (
         <BookCard
@@ -41,8 +61,11 @@ function BookOrder() {
     <h3>Подарок</h3>
     <GiftSection isGift={isGift} setIsGift={(v) => {setIsGift(v); setSent(false)}} giftNote={giftNote} setGiftNote={(v) => {setGiftNote(v); setSent(false)}}/>
 
-      <button onClick={() => setSent(true)}>Отправить</button>
+      <button disabled={booksCount <= 0} onClick={() => setSent(true)}>Отправить</button>
       {sent ? (<><p>Отправлен!</p></>) : (<><p>НЕ отправлен!</p></>)}
+
+      <OrderSummary booksCount={booksCount} total={total} />
+      <pre></pre>
     </div>
   );
 }
