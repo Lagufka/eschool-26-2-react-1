@@ -1,5 +1,6 @@
 import { useState } from "react";
 import BookCard from "./BookCard";
+import DeliveryOptions from "./DeliveryOptions";
 
 function BookOrder() {
   const initialBooks = [
@@ -9,7 +10,7 @@ function BookOrder() {
   ];
   
   const [books, setBooks] = useState(initialBooks);
-  const [delivery, setDelivery] = useState(null);
+  const [delivery, setDelivery] = useState({});
   const [isGift, setIsGift] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -23,6 +24,7 @@ function BookOrder() {
 
   return (
     <div>
+      <h3>Книги</h3>
       {books.map((book) => (
         <BookCard
           key={book.id}
@@ -30,6 +32,11 @@ function BookOrder() {
           onChange={(patch) => patchBook(book.id, patch)}
         />
       ))}
+
+    <h3>Доставка</h3>
+      <DeliveryOptions delivery={delivery} setDelivery={setDelivery}/>
+
+
     </div>
   );
 }
