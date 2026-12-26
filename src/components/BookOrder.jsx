@@ -31,17 +31,18 @@ function BookOrder() {
         <BookCard
           key={book.id}
           book={book}
-          onChange={(patch) => patchBook(book.id, patch)}
+          onChange={(patch) => {patchBook(book.id, patch); setSent(false)}}
         />
       ))}
 
     <h3>Доставка</h3>
-      <DeliveryOptions delivery={delivery} setDelivery={setDelivery}/>
+      <DeliveryOptions delivery={delivery} setDelivery={(v) => {setDelivery(v); setSent(false)}}/>
   
     <h3>Подарок</h3>
-    <GiftSection isGift={isGift} setIsGift={setIsGift} giftNote={giftNote} setGiftNote={setGiftNote}/>
+    <GiftSection isGift={isGift} setIsGift={(v) => {setIsGift(v); setSent(false)}} giftNote={giftNote} setGiftNote={(v) => {setGiftNote(v); setSent(false)}}/>
 
-
+      <button onClick={() => setSent(true)}>Отправить</button>
+      {sent ? (<><p>Отправлен!</p></>) : (<><p>НЕ отправлен!</p></>)}
     </div>
   );
 }
