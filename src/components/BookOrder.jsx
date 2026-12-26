@@ -52,6 +52,7 @@ function BookOrder() {
           key={book.id}
           book={book}
           onChange={(patch) => {patchBook(book.id, patch); setSent(false)}}
+          defaultState={initialBooks.find((b) => b.id === book.id)}
         />
       ))}
 

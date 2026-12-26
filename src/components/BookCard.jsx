@@ -1,7 +1,7 @@
 import QuantityInput from "./QuanityInput";
 import RadioInput from "./RadioInput";
 
-function BookCard({ book, onChange }) {
+function BookCard({ book, onChange, defaultState }) {
   return (
     <div>
       <label>
@@ -49,6 +49,7 @@ function BookCard({ book, onChange }) {
           />
         </>
       )}
+      <button onClick={() => onChange({...defaultState})}>Сбросить книгу</button>
     </div>
   );
 }
