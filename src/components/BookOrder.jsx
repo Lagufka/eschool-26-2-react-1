@@ -27,6 +27,15 @@ function BookOrder() {
   }, 0);
   total += delivery.giftWrap ? 100 : 0;
 
+  const order = {
+    books: books.filter((book) => book.qty > 0),
+    delivery,
+    isGift,
+    giftNote: isGift ? giftNote : "",
+    booksCount,
+    total,
+  };
+
   const patchBook = (id, patch) => {
     setBooks((prev) =>
       prev.map((book) =>
@@ -88,6 +97,8 @@ function BookOrder() {
         </div>
 
         <OrderSummary booksCount={booksCount} total={total} />
+
+        {sent && <pre className="order-json">{JSON.stringify(order, null, 2)}</pre>}
       </div>
     </section>
   );
